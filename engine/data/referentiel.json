@@ -1,0 +1,435 @@
+{
+  "_comment": "Référentiel des standards et clés d'interface — v0.1. Codes stables, libellés FR. Alimente les tables standard, standard_adaptation et interface_key.",
+  "families": {
+    "axle": "Standard d'axe de roue",
+    "freehub": "Corps de roue libre / cassette",
+    "rotor_mount": "Fixation du disque sur le moyeu",
+    "brake_type": "Type de freinage",
+    "caliper_mount": "Fixation de l'étrier",
+    "bb_shell": "Boîtier de pédalier",
+    "wheel_bsd": "Diamètre de jante (ETRTO)",
+    "saddle_rail": "Rails de selle",
+    "brake_pad": "Forme de plaquettes"
+  },
+  "standards": [
+    {
+      "code": "QR_9x100",
+      "family": "axle",
+      "label_fr": "Blocage rapide 9x100 mm (avant)"
+    },
+    {
+      "code": "QR_10x130",
+      "family": "axle",
+      "label_fr": "Blocage rapide 10x130 mm (arrière route)"
+    },
+    {
+      "code": "QR_10x135",
+      "family": "axle",
+      "label_fr": "Blocage rapide 10x135 mm (arrière)"
+    },
+    {
+      "code": "TA_12x100",
+      "family": "axle",
+      "label_fr": "Axe traversant 12x100 mm (avant)"
+    },
+    {
+      "code": "TA_15x100",
+      "family": "axle",
+      "label_fr": "Axe traversant 15x100 mm (avant)"
+    },
+    {
+      "code": "TA_15x110",
+      "family": "axle",
+      "label_fr": "Axe traversant 15x110 Boost (avant)"
+    },
+    {
+      "code": "TA_12x142",
+      "family": "axle",
+      "label_fr": "Axe traversant 12x142 mm (arrière)"
+    },
+    {
+      "code": "TA_12x148",
+      "family": "axle",
+      "label_fr": "Axe traversant 12x148 Boost (arrière)"
+    },
+    {
+      "code": "HG_STD",
+      "family": "freehub",
+      "label_fr": "Shimano HG 8/9/10 v (et 11 v VTT)"
+    },
+    {
+      "code": "HG_ROAD_11",
+      "family": "freehub",
+      "label_fr": "Shimano HG 11 v route (corps long)"
+    },
+    {
+      "code": "HG_ROAD_12",
+      "family": "freehub",
+      "label_fr": "Shimano HG 12 v route (Dura-Ace/Ultegra 12 v)"
+    },
+    {
+      "code": "MICROSPLINE",
+      "family": "freehub",
+      "label_fr": "Shimano Micro Spline (12 v VTT/GRX)"
+    },
+    {
+      "code": "XD",
+      "family": "freehub",
+      "label_fr": "SRAM XD"
+    },
+    {
+      "code": "XDR",
+      "family": "freehub",
+      "label_fr": "SRAM XDR (route)"
+    },
+    {
+      "code": "N3W",
+      "family": "freehub",
+      "label_fr": "Campagnolo N3W"
+    },
+    {
+      "code": "CENTERLOCK",
+      "family": "rotor_mount",
+      "label_fr": "Center Lock"
+    },
+    {
+      "code": "SIX_BOLT",
+      "family": "rotor_mount",
+      "label_fr": "6 trous (ISO)"
+    },
+    {
+      "code": "DISC_HYDRO",
+      "family": "brake_type",
+      "label_fr": "Disque hydraulique"
+    },
+    {
+      "code": "DISC_MECA",
+      "family": "brake_type",
+      "label_fr": "Disque mécanique"
+    },
+    {
+      "code": "RIM",
+      "family": "brake_type",
+      "label_fr": "Patins sur jante"
+    },
+    {
+      "code": "FLAT_MOUNT",
+      "family": "caliper_mount",
+      "label_fr": "Flat Mount",
+      "meta": {
+        "native_rotor_mm": [
+          140,
+          160
+        ]
+      }
+    },
+    {
+      "code": "POST_MOUNT",
+      "family": "caliper_mount",
+      "label_fr": "Post Mount",
+      "meta": {
+        "native_rotor_mm": [
+          160
+        ]
+      }
+    },
+    {
+      "code": "BSA_68",
+      "family": "bb_shell",
+      "label_fr": "Fileté BSA 68 mm"
+    },
+    {
+      "code": "T47_86",
+      "family": "bb_shell",
+      "label_fr": "T47 86 mm"
+    },
+    {
+      "code": "PF86",
+      "family": "bb_shell",
+      "label_fr": "Press-fit BB86"
+    },
+    {
+      "code": "BSD_622",
+      "family": "wheel_bsd",
+      "label_fr": "700C / 29\" (622 mm)"
+    },
+    {
+      "code": "BSD_584",
+      "family": "wheel_bsd",
+      "label_fr": "650B / 27,5\" (584 mm)"
+    },
+    {
+      "code": "BB30",
+      "family": "bb_shell",
+      "label_fr": "Press-fit BB30"
+    },
+    {
+      "code": "PF30",
+      "family": "bb_shell",
+      "label_fr": "Press-fit PF30"
+    },
+    {
+      "code": "RAIL_7x7",
+      "family": "saddle_rail",
+      "label_fr": "Rails ronds 7x7 mm"
+    },
+    {
+      "code": "RAIL_7x9",
+      "family": "saddle_rail",
+      "label_fr": "Rails ovales carbone 7x9 mm"
+    },
+    {
+      "code": "PAD_SHIMANO_L",
+      "family": "brake_pad",
+      "label_fr": "Plaquettes Shimano type L (étriers route Flat Mount)"
+    }
+  ],
+  "adaptations": [
+    {
+      "from": "HG_STD",
+      "to": "HG_ROAD_11",
+      "kind": "entretoise",
+      "part_hint": "Entretoise de cassette 1,85 mm",
+      "extra_cost_eur": 3
+    },
+    {
+      "from": "HG_STD",
+      "to": "HG_ROAD_12",
+      "kind": "entretoise",
+      "part_hint": "Entretoise de cassette 1,85 mm + 1 mm (à vérifier)",
+      "extra_cost_eur": 5
+    },
+    {
+      "from": "XD",
+      "to": "XDR",
+      "kind": "entretoise",
+      "part_hint": "Entretoise XD → XDR 1,85 mm",
+      "extra_cost_eur": 5
+    },
+    {
+      "from": "SIX_BOLT",
+      "to": "CENTERLOCK",
+      "kind": "adaptateur",
+      "part_hint": "Adaptateur Center Lock → disque 6 trous (x2)",
+      "extra_cost_eur": 30
+    }
+  ],
+  "interface_keys": [
+    {
+      "key": "front_axle",
+      "value_type": "standard",
+      "family": "axle",
+      "label_fr": "Axe avant"
+    },
+    {
+      "key": "rear_axle",
+      "value_type": "standard",
+      "family": "axle",
+      "label_fr": "Axe arrière"
+    },
+    {
+      "key": "brake_type",
+      "value_type": "standard",
+      "family": "brake_type",
+      "label_fr": "Freinage"
+    },
+    {
+      "key": "caliper_mount_front",
+      "value_type": "standard",
+      "family": "caliper_mount",
+      "label_fr": "Fixation étrier avant"
+    },
+    {
+      "key": "caliper_mount_rear",
+      "value_type": "standard",
+      "family": "caliper_mount",
+      "label_fr": "Fixation étrier arrière"
+    },
+    {
+      "key": "max_rotor_front_mm",
+      "value_type": "number",
+      "unit": "mm",
+      "label_fr": "Disque avant max"
+    },
+    {
+      "key": "max_rotor_rear_mm",
+      "value_type": "number",
+      "unit": "mm",
+      "label_fr": "Disque arrière max"
+    },
+    {
+      "key": "wheel_bsd",
+      "value_type": "standard",
+      "family": "wheel_bsd",
+      "label_fr": "Diamètre de roue monté"
+    },
+    {
+      "key": "max_tire_mm_622",
+      "value_type": "number",
+      "unit": "mm",
+      "label_fr": "Pneu max en 700C"
+    },
+    {
+      "key": "max_tire_mm_584",
+      "value_type": "number",
+      "unit": "mm",
+      "label_fr": "Pneu max en 650B"
+    },
+    {
+      "key": "rear_speeds",
+      "value_type": "number",
+      "label_fr": "Vitesses arrière"
+    },
+    {
+      "key": "rd_max_cog",
+      "value_type": "number",
+      "unit": "dents",
+      "label_fr": "Plus grand pignon accepté par le dérailleur"
+    },
+    {
+      "key": "bb_shell",
+      "value_type": "standard",
+      "family": "bb_shell",
+      "label_fr": "Boîtier de pédalier"
+    },
+    {
+      "key": "seatpost_mm",
+      "value_type": "number",
+      "unit": "mm",
+      "label_fr": "Diamètre de tige de selle"
+    },
+    {
+      "key": "udh",
+      "value_type": "boolean",
+      "label_fr": "Patte UDH (SRAM)"
+    },
+    {
+      "key": "front_axle_options",
+      "value_type": "standard_list",
+      "family": "axle",
+      "label_fr": "Axes avant acceptés (roue)"
+    },
+    {
+      "key": "rear_axle_options",
+      "value_type": "standard_list",
+      "family": "axle",
+      "label_fr": "Axes arrière acceptés (roue)"
+    },
+    {
+      "key": "freehub_options",
+      "value_type": "standard_list",
+      "family": "freehub",
+      "label_fr": "Corps de roue libre disponibles (roue)"
+    },
+    {
+      "key": "freehub",
+      "value_type": "standard",
+      "family": "freehub",
+      "label_fr": "Corps de roue libre monté / exigé"
+    },
+    {
+      "key": "rotor_mount",
+      "value_type": "standard",
+      "family": "rotor_mount",
+      "label_fr": "Fixation disque"
+    },
+    {
+      "key": "rim_inner_mm",
+      "value_type": "number",
+      "unit": "mm",
+      "label_fr": "Largeur interne de jante"
+    },
+    {
+      "key": "tire_width_mm",
+      "value_type": "number",
+      "unit": "mm",
+      "label_fr": "Largeur de pneu"
+    },
+    {
+      "key": "speeds",
+      "value_type": "number",
+      "label_fr": "Vitesses (cassette)"
+    },
+    {
+      "key": "max_cog",
+      "value_type": "number",
+      "unit": "dents",
+      "label_fr": "Plus grand pignon (cassette)"
+    },
+    {
+      "key": "rotor_mm",
+      "value_type": "number",
+      "unit": "mm",
+      "label_fr": "Diamètre de disque"
+    },
+    {
+      "key": "diameter_mm",
+      "value_type": "number",
+      "unit": "mm",
+      "label_fr": "Diamètre (tige de selle)"
+    },
+    {
+      "key": "max_tire_mm_622_tolerance",
+      "value_type": "number",
+      "unit": "mm",
+      "label_fr": "Pneu max toléré en 700C (terrain sec, sans garde-boue)"
+    },
+    {
+      "key": "rd_max_cog_tolerance",
+      "value_type": "number",
+      "unit": "dents",
+      "label_fr": "Plus grand pignon toléré hors spécification (réglage vis B)"
+    },
+    {
+      "key": "handlebar_clamp_mm",
+      "value_type": "number",
+      "unit": "mm",
+      "label_fr": "Diamètre de serrage du cintre"
+    },
+    {
+      "key": "steerer_mm",
+      "value_type": "number",
+      "unit": "mm",
+      "label_fr": "Diamètre du pivot (serrage potence)"
+    },
+    {
+      "key": "crank_spindle_mm",
+      "value_type": "number",
+      "unit": "mm",
+      "label_fr": "Diamètre d’axe de pédalier"
+    },
+    {
+      "key": "saddle_rail",
+      "value_type": "standard",
+      "family": "saddle_rail",
+      "label_fr": "Rails de selle"
+    },
+    {
+      "key": "saddle_rail_options",
+      "value_type": "standard_list",
+      "family": "saddle_rail",
+      "label_fr": "Rails acceptés par le chariot de tige"
+    },
+    {
+      "key": "brake_pad",
+      "value_type": "standard",
+      "family": "brake_pad",
+      "label_fr": "Forme de plaquettes"
+    },
+    {
+      "key": "rim_hookless",
+      "value_type": "boolean",
+      "label_fr": "Jante hookless (sans crochets)"
+    },
+    {
+      "key": "hookless_ok",
+      "value_type": "boolean",
+      "label_fr": "Pneu homologué hookless"
+    },
+    {
+      "key": "tubeless",
+      "value_type": "boolean",
+      "label_fr": "Tubeless ready"
+    }
+  ]
+}

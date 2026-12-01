@@ -1,0 +1,396 @@
+{
+  "_comment": "Catalogue d'EXEMPLE : produits, marques, poids et prix FICTIFS, construits pour couvrir chaque cas du moteur. Ne pas publier tel quel.",
+  "merchants": [
+    {
+      "id": "m1",
+      "name": "Marchand A (exemple)",
+      "network": "awin"
+    },
+    {
+      "id": "m2",
+      "name": "Marchand B (exemple)",
+      "network": "direct"
+    }
+  ],
+  "products": [
+    {
+      "id": "p01",
+      "category": "wheelset",
+      "brand": "Exemple",
+      "name": "G-Carbon 30 — roues carbone gravel 700C",
+      "weight_g": 1390,
+      "interfaces": {
+        "brake_type": "DISC_HYDRO",
+        "wheel_bsd": "BSD_622",
+        "front_axle_options": [
+          "TA_12x100",
+          "TA_15x100",
+          "QR_9x100"
+        ],
+        "rear_axle_options": [
+          "TA_12x142",
+          "QR_10x135"
+        ],
+        "freehub_options": [
+          "HG_ROAD_11",
+          "XDR",
+          "MICROSPLINE"
+        ],
+        "rotor_mount": "CENTERLOCK",
+        "rim_inner_mm": 25
+      },
+      "gains": {
+        "rendement": "+",
+        "confort": "+"
+      },
+      "offers": [
+        {
+          "merchant": "m1",
+          "price_eur": 1199,
+          "promo_price_eur": 899,
+          "url": "https://exemple.invalid/p01"
+        }
+      ]
+    },
+    {
+      "id": "p02",
+      "category": "wheelset",
+      "brand": "Exemple",
+      "name": "R-Aero 50 — roues carbone route patins",
+      "weight_g": 1450,
+      "interfaces": {
+        "brake_type": "RIM",
+        "wheel_bsd": "BSD_622",
+        "front_axle_options": [
+          "QR_9x100"
+        ],
+        "rear_axle_options": [
+          "QR_10x130"
+        ],
+        "freehub_options": [
+          "HG_ROAD_11"
+        ],
+        "rim_inner_mm": 19
+      },
+      "offers": [
+        {
+          "merchant": "m1",
+          "price_eur": 990,
+          "promo_price_eur": 690,
+          "url": "https://exemple.invalid/p02"
+        }
+      ]
+    },
+    {
+      "id": "p03",
+      "category": "wheelset",
+      "brand": "Exemple",
+      "name": "G-Alu 650 — roues alu gravel 650B",
+      "weight_g": 1650,
+      "interfaces": {
+        "brake_type": "DISC_HYDRO",
+        "wheel_bsd": "BSD_584",
+        "front_axle_options": [
+          "TA_12x100"
+        ],
+        "rear_axle_options": [
+          "TA_12x142"
+        ],
+        "freehub_options": [
+          "HG_STD"
+        ],
+        "rotor_mount": "CENTERLOCK",
+        "rim_inner_mm": 25
+      },
+      "offers": [
+        {
+          "merchant": "m2",
+          "price_eur": 420,
+          "url": "https://exemple.invalid/p03"
+        }
+      ]
+    },
+    {
+      "id": "p04",
+      "category": "wheelset",
+      "brand": "Exemple",
+      "name": "Trail 29 Boost — roues VTT",
+      "weight_g": 1750,
+      "interfaces": {
+        "brake_type": "DISC_HYDRO",
+        "wheel_bsd": "BSD_622",
+        "front_axle_options": [
+          "TA_15x110"
+        ],
+        "rear_axle_options": [
+          "TA_12x148"
+        ],
+        "freehub_options": [
+          "MICROSPLINE",
+          "XD"
+        ],
+        "rotor_mount": "SIX_BOLT",
+        "rim_inner_mm": 30
+      },
+      "offers": [
+        {
+          "merchant": "m2",
+          "price_eur": 650,
+          "promo_price_eur": 520,
+          "url": "https://exemple.invalid/p04"
+        }
+      ]
+    },
+    {
+      "id": "p05",
+      "category": "wheelset",
+      "brand": "Exemple",
+      "name": "All-Road Alu 6B — roues alu 700C",
+      "weight_g": 1720,
+      "interfaces": {
+        "brake_type": "DISC_HYDRO",
+        "wheel_bsd": "BSD_622",
+        "front_axle_options": [
+          "TA_12x100"
+        ],
+        "rear_axle_options": [
+          "TA_12x142"
+        ],
+        "freehub_options": [
+          "HG_STD"
+        ],
+        "rotor_mount": "SIX_BOLT",
+        "rim_inner_mm": 23
+      },
+      "offers": [
+        {
+          "merchant": "m1",
+          "price_eur": 380,
+          "url": "https://exemple.invalid/p05"
+        }
+      ]
+    },
+    {
+      "id": "p06",
+      "category": "tire",
+      "brand": "Exemple",
+      "name": "Gravel Fast 700x45 TLR",
+      "weight_g": 520,
+      "interfaces": {
+        "wheel_bsd": "BSD_622",
+        "tire_width_mm": 45
+      },
+      "offers": [
+        {
+          "merchant": "m1",
+          "price_eur": 55,
+          "promo_price_eur": 42,
+          "url": "https://exemple.invalid/p06"
+        }
+      ]
+    },
+    {
+      "id": "p07",
+      "category": "tire",
+      "brand": "Exemple",
+      "name": "Gravel Mud 700x50 TLR",
+      "weight_g": 640,
+      "interfaces": {
+        "wheel_bsd": "BSD_622",
+        "tire_width_mm": 50
+      },
+      "offers": [
+        {
+          "merchant": "m2",
+          "price_eur": 60,
+          "url": "https://exemple.invalid/p07"
+        }
+      ]
+    },
+    {
+      "id": "p08",
+      "category": "cassette",
+      "brand": "Exemple",
+      "name": "Cassette 10 v 11-34 HG",
+      "weight_g": 380,
+      "interfaces": {
+        "freehub": "HG_STD",
+        "speeds": 10,
+        "max_cog": 34
+      },
+      "offers": [
+        {
+          "merchant": "m1",
+          "price_eur": 45,
+          "url": "https://exemple.invalid/p08"
+        }
+      ]
+    },
+    {
+      "id": "p09",
+      "category": "cassette",
+      "brand": "Exemple",
+      "name": "Cassette 11 v 11-34 HG",
+      "weight_g": 360,
+      "interfaces": {
+        "freehub": "HG_STD",
+        "speeds": 11,
+        "max_cog": 34
+      },
+      "offers": [
+        {
+          "merchant": "m1",
+          "price_eur": 60,
+          "promo_price_eur": 48,
+          "url": "https://exemple.invalid/p09"
+        }
+      ]
+    },
+    {
+      "id": "p10",
+      "category": "cassette",
+      "brand": "Exemple",
+      "name": "Cassette 10 v 11-42 HG",
+      "weight_g": 520,
+      "interfaces": {
+        "freehub": "HG_STD",
+        "speeds": 10,
+        "max_cog": 42
+      },
+      "offers": [
+        {
+          "merchant": "m2",
+          "price_eur": 50,
+          "url": "https://exemple.invalid/p10"
+        }
+      ]
+    },
+    {
+      "id": "p11",
+      "category": "rotor",
+      "brand": "Exemple",
+      "name": "Disque Center Lock 160 mm",
+      "weight_g": 120,
+      "interfaces": {
+        "rotor_mount": "CENTERLOCK",
+        "rotor_mm": 160
+      },
+      "offers": [
+        {
+          "merchant": "m1",
+          "price_eur": 35,
+          "url": "https://exemple.invalid/p11"
+        }
+      ]
+    },
+    {
+      "id": "p12",
+      "category": "rotor",
+      "brand": "Exemple",
+      "name": "Disque 6 trous 180 mm",
+      "weight_g": 150,
+      "interfaces": {
+        "rotor_mount": "SIX_BOLT",
+        "rotor_mm": 180
+      },
+      "offers": [
+        {
+          "merchant": "m2",
+          "price_eur": 30,
+          "url": "https://exemple.invalid/p12"
+        }
+      ]
+    },
+    {
+      "id": "p13",
+      "category": "seatpost",
+      "brand": "Exemple",
+      "name": "Tige de selle carbone 27,2 mm",
+      "weight_g": 210,
+      "interfaces": {
+        "diameter_mm": 27.2
+      },
+      "gains": {
+        "confort": "+"
+      },
+      "offers": [
+        {
+          "merchant": "m1",
+          "price_eur": 120,
+          "promo_price_eur": 89,
+          "url": "https://exemple.invalid/p13"
+        }
+      ]
+    },
+    {
+      "id": "p14",
+      "category": "seatpost",
+      "brand": "Exemple",
+      "name": "Tige de selle carbone 31,6 mm",
+      "weight_g": 220,
+      "interfaces": {
+        "diameter_mm": 31.6
+      },
+      "offers": [
+        {
+          "merchant": "m2",
+          "price_eur": 130,
+          "url": "https://exemple.invalid/p14"
+        }
+      ]
+    },
+    {
+      "id": "p15",
+      "category": "brake_caliper",
+      "brand": "Exemple",
+      "name": "Étrier hydraulique Post Mount",
+      "weight_g": 180,
+      "interfaces": {
+        "caliper_mount": "POST_MOUNT",
+        "brake_type": "DISC_HYDRO"
+      },
+      "offers": [
+        {
+          "merchant": "m2",
+          "price_eur": 70,
+          "url": "https://exemple.invalid/p15"
+        }
+      ]
+    },
+    {
+      "id": "p16",
+      "category": "bottom_bracket",
+      "brand": "Exemple",
+      "name": "Boîtier press-fit BB86",
+      "weight_g": 70,
+      "interfaces": {
+        "bb_shell": "PF86",
+        "crank_spindle_mm": 24
+      },
+      "offers": [
+        {
+          "merchant": "m2",
+          "price_eur": 35,
+          "url": "https://exemple.invalid/p16"
+        }
+      ]
+    },
+    {
+      "id": "p17",
+      "category": "seatpost",
+      "brand": "Exemple",
+      "name": "Tige de selle alu 30,9 mm",
+      "weight_g": 250,
+      "interfaces": {
+        "diameter_mm": 30.9
+      },
+      "offers": [
+        {
+          "merchant": "m1",
+          "price_eur": 40,
+          "url": "https://exemple.invalid/p17"
+        }
+      ]
+    }
+  ]
+}

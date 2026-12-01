@@ -1,0 +1,51 @@
+import { useFonts } from 'expo-font';
+import { Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import type { ReactNode } from 'react';
+import { View } from 'react-native';
+import { FONTS } from '../theme/fonts';
+import { SkinProvider, useSkin } from '../theme/ThemeProvider';
+import { AppStateProvider, useAppState } from '../state/AppState';
+
+function SkinFromProfile({ children }: { children: ReactNode }) {
+  const { profile } = useAppState();
+  return <SkinProvider code={profile.skin_code}>{children}</SkinProvider>;
+}
+
+function RootStack() {
+  const { colors, typography, scheme } = useSkin();
+  const { ready } = useAppState();
+  if (!ready) return <View style={{ flex: 1, backgroundColor: colors.background }} />;
+  return (
+    <>
+      <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
+      <Stack
+        screenOptions={{
+          headerStyle: { backgroundColor: colors.background },
+          headerTintColor: colors.text,
+          headerShadowVisible: false,
+          headerTitleStyle: { fontFamily: typography.monoBold, fontSize: 13 },
+          contentStyle: { backgroundColor: colors.background },
+          headerBackButtonDisplayMode: 'minimal',
+        }}
+      >
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="velo/[id]" options={{ title: 'FICHE VÉLO' }} />
+        <Stack.Screen name="velo/ajouter" options={{ title: 'AJOUTER UN VÉLO', presentation: 'modal' }} />
+        <Stack.Screen name="piece/[id]" options={{ title: 'COMPATIBILITÉ' }} />
+      </Stack>
+    </>
+  );
+}
+
+export default function RootLayout() {
+  const [loaded] = useFonts(FONTS);
+  if (!loaded) return null;
+  return (
+    <AppStateProvider>
+      <SkinFromProfile>
+        <RootStack />
+      </SkinFromProfile>
+    </AppStateProvider>
+  );
+}
