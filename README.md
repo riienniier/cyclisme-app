@@ -17,8 +17,9 @@ npm run typecheck
 
 - Projet Supabase **cyclisme-app** (plan gratuit, région Paris). URL et clé publique dans `.env` (la clé publishable est faite pour être dans l'app ; la sécurité repose sur la RLS).
 - Migrations appliquées : `0001_pilier_a` (schéma), `0002_securite_catalogue` (RLS sur le catalogue, vue en `security_invoker`), `0003_seed_referentiel_nicasio` (référentiel + Nicasio 2). Le catalogue fictif de `seed.sql` n'est **pas** chargé en base.
-- Connexion par e-mail avec un **code à 6 chiffres** (pas de mot de passe, pas de lien profond). À régler une fois dans le tableau de bord Supabase : *Authentication › Emails* → modèles **Magic Link** et **Confirm signup** : y ajouter `{{ .Token }}`.
-- L'e-mail par défaut de Supabase n'envoie qu'aux membres de l'organisation et quelques messages par heure : suffisant pour tester, il faudra un SMTP (Resend, Brevo…) avant d'ouvrir l'app.
+- Connexion par e-mail avec un **lien magique** (pas de mot de passe). Le lien renvoie dans l'app (`cyclisme://connexion`, `exp://…/--/connexion` dans Expo Go, `/connexion` sur le web), qui récupère la session (`src/state/Auth.tsx`). À régler une fois dans Supabase : *Authentication › URL Configuration › Redirect URLs*, ajouter `exp://**`, `cyclisme://**` et `http://localhost:8081/**`.
+- Les modèles d'e-mail ne sont modifiables qu'avec un SMTP personnalisé ; quand il y en aura un, on pourra ajouter `{{ .Token }}` pour proposer aussi un code à 6 chiffres (l'écran le gère déjà).
+- L'e-mail par défaut de Supabase n'envoie qu'aux membres de l'organisation et quelques messages par heure : suffisant pour tester, il faudra un SMTP (Brevo, Resend…) avant d'ouvrir l'app.
 - Synchro (`src/lib/sync.ts`) : à la connexion, si le compte a déjà des données elles remplacent celles du téléphone, sinon le téléphone les envoie ; ensuite chaque modification est poussée (dernier écrit gagne). Sans compte, l'app fonctionne toujours en local.
 
 ## Organisation
