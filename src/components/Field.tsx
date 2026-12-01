@@ -7,7 +7,7 @@ export function NumberField({ label, unit, value, onChange }: { label: string; u
   const { colors, surface, typography } = useSkin();
   const [text, setText] = useState(value == null ? '' : String(value));
   return (
-    <View style={{ gap: 6, flex: 1, minWidth: 140 }}>
+    <View style={{ gap: 6 }}>
       <T variant="label">{label}</T>
       <Row gap={2}>
         <TextInput
@@ -21,7 +21,7 @@ export function NumberField({ label, unit, value, onChange }: { label: string; u
           placeholder="—"
           placeholderTextColor={colors.textMuted}
           style={{
-            flex: 1, fontFamily: typography.monoBold, fontSize: 20, color: colors.text, paddingVertical: 8,
+            flex: 1, minWidth: 0, fontFamily: typography.monoBold, fontSize: 20, color: colors.text, paddingVertical: 8,
             borderBottomWidth: surface.borderStrong, borderBottomColor: colors.border,
           }}
         />
