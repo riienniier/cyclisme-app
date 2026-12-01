@@ -6,6 +6,7 @@
 // si un jour le modèle d'e-mail affiche {{ .Token }}.
 import type { Session } from '@supabase/supabase-js';
 import * as Linking from 'expo-linking';
+import { Platform } from 'react-native';
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
 
@@ -24,7 +25,12 @@ const Ctx = createContext<AuthCtx | null>(null);
 
 // Adresse de retour du lien magique. Doit figurer dans Authentication > URL Configuration >
 // Redirect URLs du projet Supabase (sinon Supabase renvoie vers la Site URL).
-export const AUTH_REDIRECT_URL = Linking.createURL('connexion');
+// Sur le web, Linking.createURL renvoie le schéma de l'app (cyclisme://) : on prend l'origine
+// de la page (http://localhost:8081 en dev), calculée au moment de l'envoi.
+export function authRedirectUrl() {
+  if (Platform.OS === 'web' && typeof window !== 'undefined') return `${window.location.origin}/connexion`;
+  return Linking.createURL('connexion');
+}
 
 // Extrait les jetons d'un lien de connexion : #access_token=…&refresh_token=… (flux implicite)
 // ou ?code=… (flux PKCE), ou une erreur.
@@ -82,7 +88,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (!supabase) return 'Supabase non configuré';
       const { error } = await supabase.auth.signInWithOtp({
         email: email.trim(),
-        options: { shouldCreateUser: true, emailRedirectTo: AUTH_REDIRECT_URL },
+        options: { shouldCreateUser: true, emailRedirectTo: authRedirectUrl() },
       });
       return error ? frError(error.message) : null;
     },
