@@ -6,6 +6,7 @@ import { View } from 'react-native';
 import { FONTS } from '../theme/fonts';
 import { SkinProvider, useSkin } from '../theme/ThemeProvider';
 import { AppStateProvider, useAppState } from '../state/AppState';
+import { AuthProvider } from '../state/Auth';
 
 function SkinFromProfile({ children }: { children: ReactNode }) {
   const { profile } = useAppState();
@@ -33,6 +34,7 @@ function RootStack() {
         <Stack.Screen name="velo/[id]" options={{ title: 'FICHE VÉLO' }} />
         <Stack.Screen name="velo/ajouter" options={{ title: 'AJOUTER UN VÉLO', presentation: 'modal' }} />
         <Stack.Screen name="piece/[id]" options={{ title: 'COMPATIBILITÉ' }} />
+        <Stack.Screen name="connexion" options={{ title: 'CONNEXION', presentation: 'modal' }} />
       </Stack>
     </>
   );
@@ -42,10 +44,12 @@ export default function RootLayout() {
   const [loaded] = useFonts(FONTS);
   if (!loaded) return null;
   return (
-    <AppStateProvider>
-      <SkinFromProfile>
-        <RootStack />
-      </SkinFromProfile>
-    </AppStateProvider>
+    <AuthProvider>
+      <AppStateProvider>
+        <SkinFromProfile>
+          <RootStack />
+        </SkinFromProfile>
+      </AppStateProvider>
+    </AuthProvider>
   );
 }

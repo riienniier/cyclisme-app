@@ -13,6 +13,14 @@ npm test              # 19 tests du moteur de compatibilité
 npm run typecheck
 ```
 
+## Comptes et synchro (Supabase)
+
+- Projet Supabase **cyclisme-app** (plan gratuit, région Paris). URL et clé publique dans `.env` (la clé publishable est faite pour être dans l'app ; la sécurité repose sur la RLS).
+- Migrations appliquées : `0001_pilier_a` (schéma), `0002_securite_catalogue` (RLS sur le catalogue, vue en `security_invoker`), `0003_seed_referentiel_nicasio` (référentiel + Nicasio 2). Le catalogue fictif de `seed.sql` n'est **pas** chargé en base.
+- Connexion par e-mail avec un **code à 6 chiffres** (pas de mot de passe, pas de lien profond). À régler une fois dans le tableau de bord Supabase : *Authentication › Emails* → modèles **Magic Link** et **Confirm signup** : y ajouter `{{ .Token }}`.
+- L'e-mail par défaut de Supabase n'envoie qu'aux membres de l'organisation et quelques messages par heure : suffisant pour tester, il faudra un SMTP (Resend, Brevo…) avant d'ouvrir l'app.
+- Synchro (`src/lib/sync.ts`) : à la connexion, si le compte a déjà des données elles remplacent celles du téléphone, sinon le téléphone les envoie ; ensuite chaque modification est poussée (dernier écrit gagne). Sans compte, l'app fonctionne toujours en local.
+
 ## Organisation
 
 | Dossier | Contenu |
@@ -35,7 +43,7 @@ npm run typecheck
 
 ## Hypothèses de la V1 (à valider)
 
-- Fonctionne **hors ligne et sans compte** : données embarquées, état local. La synchro Supabase viendra ensuite (mêmes formes que les tables `rider_profile`, `bike`, `bike_interface_override`).
+- Le catalogue (vélos, pièces) reste embarqué dans l'app ; seuls le profil et le garage sont synchronisés.
 - Polices : Inter (grotesque suisse) et JetBrains Mono (données techniques), en attendant un choix de typo définitif.
 - Pas encore de photo de vélo ni d'illustrations : un aplat de couleur les remplace.
 - Le catalogue « exemple » est **fictif** (prix, poids, marchands) ; les pièces de la fiche expert sont réelles mais sans prix.
