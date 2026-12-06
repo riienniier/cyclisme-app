@@ -25,7 +25,7 @@ function RootStack() {
           headerStyle: { backgroundColor: colors.background },
           headerTintColor: colors.text,
           headerShadowVisible: false,
-          headerTitleStyle: { fontFamily: typography.monoBold, fontSize: 13 },
+          headerTitleStyle: { fontFamily: typography.mono, fontSize: 12 },
           contentStyle: { backgroundColor: colors.background },
           headerBackButtonDisplayMode: 'minimal',
         }}

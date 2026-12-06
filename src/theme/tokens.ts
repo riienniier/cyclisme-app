@@ -22,10 +22,12 @@ export interface SkinTypography {
   display: string;      // grotesque suisse : titres éditoriaux
   displayBold: string;
   text: string;
+  textMedium: string;   // corps en graisse intermédiaire (libellés de champ, liens)
   mono: string;         // police technique : mm, g, €, codes standard
   monoBold: string;
-  scale: { xs: number; sm: number; md: number; lg: number; xl: number; xxl: number };
+  scale: { xs: number; sm: number; md: number; lg: number; xl: number; xxl: number; stat: number };
   tracking: { label: number; title: number };
+  displayCase?: 'none' | 'uppercase'; // casse des grands titres
 }
 
 export interface SkinSurface {
@@ -33,7 +35,9 @@ export interface SkinSurface {
   hairline: number;     // épaisseur des filets
   borderStrong: number; // épaisseur du cadre d'étiquette
   space: (n: number) => number;
-  texture: 'none' | 'grain' | 'carbone';
+  texture: 'none' | 'grain' | 'carbone' | 'nid_abeille';
+  plate?: 'inverse' | 'accent'; // fond de l'étiquette vélo : couleur du texte (défaut) ou accent
+  band?: boolean;       // brassard : bande de couleur d'accent en travers de l'étiquette vélo
 }
 
 export interface SkinAssets {

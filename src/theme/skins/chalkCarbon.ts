@@ -1,37 +1,39 @@
 import type { Skin } from '../tokens';
 
-// « Chalk & Carbon » — skin par défaut. Blanc cassé craie, noir carbone mat,
-// filets techniques fins, angles vifs, typographie suisse. Lisible en plein soleil.
+// « Chalk & Carbon » : skin par défaut, inspiré de l'esthétique technique de MAAP.
+// Blanc minéral froid, noir carbone, gris neutres, angles vifs, grotesque + mono.
+// Monochrome : l'action principale est noire, la couleur est réservée aux verdicts.
 export const chalkCarbon: Skin = {
   code: 'chalk_carbon',
   name: 'Chalk & Carbon',
   scheme: 'light',
   colors: {
-    background: '#F1EFE9',
-    surface: '#FAF9F5',
-    surfaceAlt: '#E7E4DC',
-    text: '#141414',
-    textMuted: '#6A6862',
-    border: '#141414',
-    hairline: '#C9C5BB',
-    accent: '#FF4A1C', // orange haute visibilité
-    onAccent: '#141414',
+    background: '#F4F4F2',
+    surface: '#FBFBFA',
+    surfaceAlt: '#E9E9E6',
+    text: '#111112',
+    textMuted: '#65656A',
+    border: '#111112',
+    hairline: '#D3D3CF',
+    accent: '#111112',
+    onAccent: '#F4F4F2',
     verdict: {
-      compatible: '#1E7A4C',
-      sous_conditions: '#B86E00',
-      incompatible: '#C42A1E',
-      inconnu: '#6A6862',
+      compatible: '#1D7550',
+      sous_conditions: '#B26A00',
+      incompatible: '#C22B20',
+      inconnu: '#65656A',
     },
-    onVerdict: '#FAF9F5',
+    onVerdict: '#FBFBFA',
   },
   typography: {
-    display: 'Inter-SemiBold',
-    displayBold: 'Inter-ExtraBold',
-    text: 'Inter',
+    display: 'Geist-SemiBold',
+    displayBold: 'Geist-Bold',
+    text: 'Geist',
+    textMedium: 'Geist-Medium',
     mono: 'Mono',
-    monoBold: 'Mono-Bold',
-    scale: { xs: 11, sm: 13, md: 15, lg: 18, xl: 26, xxl: 38 },
-    tracking: { label: 1.2, title: -0.8 },
+    monoBold: 'Mono-SemiBold',
+    scale: { xs: 11, sm: 13, md: 15, lg: 18, xl: 24, xxl: 40, stat: 28 },
+    tracking: { label: 1.1, title: -1.2 },
   },
   surface: {
     radius: 0,

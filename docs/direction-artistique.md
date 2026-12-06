@@ -31,9 +31,10 @@ Chaque skin redéfinit quatre couches visuelles :
 Le système de skins devient un levier fort d'engagement, de personnalisation et de monétisation douce :
 
 ### A. Skins Natifs (Inclus gratuitement)
-* **« Chalk & Carbon » (Défaut)** : Blanc cassé, noir mat, filets techniques fins, typographie suisse inspirée *Pas Normal Studios*. Lisibilité maximale en plein soleil.
+* **« Chalk & Carbon » (Défaut)** : Blanc minéral, noir carbone, filets techniques fins, typographie grotesque + mono inspirée *MAAP* (interface monochrome, couleur réservée aux verdicts). Lisibilité maximale en plein soleil.
 * **« Night Ride / Peloton »** : Mode sombre intégral, contraste élevé, accents néon haute visibilité inspirés des collections nocturnes *MAAP*.
-* **« Classic Brevet »** : Tons crème, bordeaux/rose signature et typographie éditoriale inspirée *Rapha*.
+* **« Classic Brevet »** : Noir, blanc et rose signature, grands titres en serif éditoriale et brassard rose, inspiré de *Rapha*.
+* **« Forest Pace »** : Noir doux et vert forêt, grands titres en capitales, angles adoucis et trame alvéolée façon tissu de maillot, inspiré d'*Outpace Two System* (« la vitesse sans pression »).
 
 ### B. Skins Éditions Limitées & Collaborations (Boutique & Déblocables)
 * **Skins Artistes / Pop-Surréalistes (Esprit Parra)** : Illustrations sur mesure sur les écrans de diagnostic, palette vibrante (bleu outremer, corail, blanc pur), stickers exclusifs pour les photos de sorties.

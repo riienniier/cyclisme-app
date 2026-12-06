@@ -1,8 +1,8 @@
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { View } from 'react-native';
 import { TextField } from '../components/Field';
-import { Button, Card, Screen, Section, T } from '../components/ui';
+import { CloudCheck } from '../components/icons';
+import { Button, Card, Row, Screen, ScreenHeader, T } from '../components/ui';
 import { useAuth } from '../state/Auth';
 import { useSkin } from '../theme/ThemeProvider';
 
@@ -34,47 +34,45 @@ export default function SignInScreen() {
   if (userId) {
     return (
       <Screen>
-        <T variant="label">Compte</T>
-        <T variant="title">Connecté</T>
-        <T variant="muted">{connectedEmail}. Ton garage se synchronise.</T>
+        <CloudCheck size={36} weight="light" color={colors.verdict.compatible} />
+        <ScreenHeader title="Connecté" sub={`${connectedEmail}. Ton garage se synchronise.`} />
       </Screen>
     );
   }
 
   return (
     <Screen>
-      <View style={{ gap: 4 }}>
-        <T variant="label">Compte</T>
-        <T variant="title">Sauvegarde ton garage</T>
-        <T variant="muted">Avec un compte, ton profil et tes vélos sont sauvegardés et retrouvés sur tous tes appareils. Pas de mot de passe : on t'envoie un lien de connexion par e-mail.</T>
-      </View>
+      <ScreenHeader
+        title="Sauvegarde ton garage"
+        sub="Ton profil et tes vélos, retrouvés sur tous tes appareils. Pas de mot de passe : on t'envoie un lien par e-mail."
+      />
 
-      <Section index="01" title="E-mail" />
-      <TextField label="Adresse e-mail" value={email} onChange={setEmail} placeholder="toi@exemple.fr" />
+      <TextField label="Adresse e-mail" value={email} onChange={setEmail} placeholder="toi@exemple.fr"
+        keyboardType="email-address" autoComplete="email"
+        error={email.length > 3 && !email.includes('@') ? 'Il manque le « @ » dans cette adresse.' : null} />
       {step === 'email' ? (
-        <Button label={busy ? 'Envoi…' : 'Recevoir le lien'} disabled={busy || !email.includes('@')}
+        <Button label={busy ? 'Envoi en cours' : 'Recevoir le lien'} disabled={busy || !email.includes('@')}
           onPress={() => run(() => sendCode(email), () => setStep('sent'))} />
       ) : (
         <>
           <Card>
-            <T variant="heading">Lien envoyé</T>
+            <Row gap={2}><CloudCheck size={20} color={colors.verdict.compatible} /><T variant="heading">Lien envoyé</T></Row>
             <T variant="body">Ouvre l'e-mail sur ce téléphone et touche « Log In » : l'app s'ouvre et te connecte.</T>
             <T variant="muted">Pas reçu ? Regarde les indésirables, ou renvoie dans une minute.</T>
           </Card>
-          <Button kind="ghost" label="Renvoyer / changer d'adresse" onPress={() => setStep('email')} />
+          <Button kind="secondary" label="Renvoyer ou changer d'adresse" onPress={() => setStep('email')} />
           {!showCode ? (
             <Button kind="ghost" label="J'ai reçu un code à la place" onPress={() => setShowCode(true)} />
           ) : (
             <>
-              <Section index="02" title="Code reçu" />
-              <TextField label="Code à 6 chiffres" value={code} onChange={setCode} placeholder="123456" />
-              <Button label={busy ? 'Vérification…' : 'Se connecter'} disabled={busy || code.trim().length < 6}
+              <TextField label="Code à 6 chiffres" value={code} onChange={setCode} placeholder="123456" keyboardType="number-pad" autoComplete="one-time-code" />
+              <Button label={busy ? 'Vérification' : 'Se connecter'} disabled={busy || code.trim().length < 6}
                 onPress={() => run(() => verifyCode(email, code), () => {})} />
             </>
           )}
         </>
       )}
-      {error || linkError ? <T variant="body" color={colors.verdict.incompatible}>{error ?? linkError}</T> : null}
+      {error || linkError ? <T variant="body" accessibilityRole="alert" color={colors.verdict.incompatible}>{error ?? linkError}</T> : null}
     </Screen>
   );
 }
