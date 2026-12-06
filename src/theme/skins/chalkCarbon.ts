@@ -1,6 +1,6 @@
 import type { Skin } from '../tokens';
 
-// « Chalk & Carbon » — skin par défaut. Blanc cassé craie, noir carbone mat,
+// « Chalk & Carbon » : skin par défaut. Blanc cassé craie, noir carbone mat,
 // filets techniques fins, angles vifs, typographie suisse. Lisible en plein soleil.
 export const chalkCarbon: Skin = {
   code: 'chalk_carbon',
@@ -25,13 +25,14 @@ export const chalkCarbon: Skin = {
     onVerdict: '#FAF9F5',
   },
   typography: {
-    display: 'Inter-SemiBold',
-    displayBold: 'Inter-ExtraBold',
-    text: 'Inter',
+    display: 'Geist-SemiBold',
+    displayBold: 'Geist-Bold',
+    text: 'Geist',
+    textMedium: 'Geist-Medium',
     mono: 'Mono',
-    monoBold: 'Mono-Bold',
-    scale: { xs: 11, sm: 13, md: 15, lg: 18, xl: 26, xxl: 38 },
-    tracking: { label: 1.2, title: -0.8 },
+    monoBold: 'Mono-SemiBold',
+    scale: { xs: 11, sm: 13, md: 15, lg: 18, xl: 24, xxl: 40, stat: 28 },
+    tracking: { label: 1.1, title: -1.2 },
   },
   surface: {
     radius: 0,

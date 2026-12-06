@@ -22,9 +22,10 @@ export interface SkinTypography {
   display: string;      // grotesque suisse : titres éditoriaux
   displayBold: string;
   text: string;
+  textMedium: string;   // corps en graisse intermédiaire (libellés de champ, liens)
   mono: string;         // police technique : mm, g, €, codes standard
   monoBold: string;
-  scale: { xs: number; sm: number; md: number; lg: number; xl: number; xxl: number };
+  scale: { xs: number; sm: number; md: number; lg: number; xl: number; xxl: number; stat: number };
   tracking: { label: number; title: number };
 }
 

@@ -45,7 +45,7 @@ npm run typecheck
 ## Hypothèses de la V1 (à valider)
 
 - Le catalogue (vélos, pièces) reste embarqué dans l'app ; seuls le profil et le garage sont synchronisés.
-- Polices : Inter (grotesque suisse) et JetBrains Mono (données techniques), en attendant un choix de typo définitif.
+- Polices : Geist (grotesque suisse) et Geist Mono (données techniques, chiffres tabulaires). Icônes : Phosphor (`src/components/icons.ts`, imports un par un).
 - Pas encore de photo de vélo ni d'illustrations : un aplat de couleur les remplace.
 - Le catalogue « exemple » est **fictif** (prix, poids, marchands) ; les pièces de la fiche expert sont réelles mais sans prix.
 - `engine/` est la copie de référence du moteur ; `scripts/build-seed.js` régénère `supabase/seed.sql` depuis `engine/data/`.

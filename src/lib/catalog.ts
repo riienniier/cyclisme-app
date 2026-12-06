@@ -58,7 +58,7 @@ export const keyLabel = (k: string) => IKEYS.find((x) => x.key === k)?.label_fr 
 export const standardLabel = (code: string) => ref.standards.find((s) => s.code === code)?.label_fr ?? code;
 
 export function formatValue(key: string, value: unknown): string {
-  if (value === null || value === undefined) return '—';
+  if (value === null || value === undefined) return 'n.c.';
   if (Array.isArray(value)) return value.map((v) => formatValue(key, v)).join(' · ');
   if (typeof value === 'boolean') return value ? 'Oui' : 'Non';
   if (typeof value === 'number') {
