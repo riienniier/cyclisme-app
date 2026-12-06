@@ -7,6 +7,7 @@ import { useAuth } from '../../state/Auth';
 import { useAppState } from '../../state/AppState';
 import { SKINS } from '../../theme/skins';
 import { useSkin } from '../../theme/ThemeProvider';
+import { Texture } from '../../components/Texture';
 
 // Aperçu de skin : un mini-écran peint avec les tokens du skin lui-même.
 function SkinSwatch({ code }: { code: string }) {
@@ -26,9 +27,10 @@ function SkinSwatch({ code }: { code: string }) {
         backgroundColor: s.colors.background, borderWidth: selected ? 2 : active.surface.hairline,
         borderColor: selected ? active.colors.text : active.colors.hairline, borderRadius: s.surface.radius, overflow: 'hidden',
       }}>
-        <View style={{ backgroundColor: s.colors.text, height: 64, padding: 10, justifyContent: 'flex-end', gap: 8 }}>
+        <View style={{ backgroundColor: s.surface.plate === 'accent' ? s.colors.accent : s.colors.text, height: 64, padding: 10, justifyContent: 'flex-end', gap: 8, overflow: 'hidden' }}>
+          <Texture kind={s.surface.texture} color={s.surface.plate === 'accent' ? s.colors.onAccent : s.colors.background} />
           {s.surface.band ? <View style={{ height: 6, marginHorizontal: -10, backgroundColor: s.colors.accent }} /> : null}
-          <T variant="heading" color={s.colors.background} style={{ fontFamily: s.typography.displayBold }}>{s.name}</T>
+          <T variant="heading" color={s.surface.plate === 'accent' ? s.colors.onAccent : s.colors.background} style={{ fontFamily: s.typography.displayBold, textTransform: s.typography.displayCase ?? 'none' }}>{s.name}</T>
         </View>
         <View style={{ padding: 10, gap: 8 }}>
           <Row gap={1}>
@@ -126,7 +128,7 @@ export default function ProfileScreen() {
       <Row wrap gap={3}>
         {Object.keys(SKINS).map((code) => <SkinSwatch key={code} code={code} />)}
       </Row>
-      <T variant="muted">Chalk & Carbon et Night Ride s'inspirent de MAAP, Classic Brevet de Rapha. Skins artistes et studio de création arrivent ensuite.</T>
+      <T variant="muted">Chalk & Carbon et Night Ride s'inspirent de MAAP, Classic Brevet de Rapha, Forest Pace d'Outpace Two System. Skins artistes et studio de création arrivent ensuite.</T>
     </Screen>
   );
 }

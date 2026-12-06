@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { Image, Pressable, View } from 'react-native';
 import { Bicycle, CaretRight, Plus } from '../../components/icons';
 import { Button, EmptyState, Row, Screen, ScreenHeader, T } from '../../components/ui';
+import { Texture } from '../../components/Texture';
 import { VerdictSummary } from '../../components/VerdictSummary';
 import { bikeTagline } from '../../../engine/compat';
 import { modelByKey, ref } from '../../lib/catalog';
@@ -27,6 +28,9 @@ function BikeCard({ bike }: { bike: GarageBike }) {
   const eb = engineBike(bike.id);
   const evals = useEvaluations(bike.id);
   if (!model || !eb) return null;
+  // Étiquette : couleur du texte en fond (défaut) ou accent du skin.
+  const plateBg = surface.plate === 'accent' ? colors.accent : colors.text;
+  const plateFg = surface.plate === 'accent' ? colors.onAccent : colors.background;
   return (
     <Pressable
       accessibilityRole="button"
@@ -34,12 +38,13 @@ function BikeCard({ bike }: { bike: GarageBike }) {
       onPress={() => router.push(`/velo/${bike.id}`)}
       style={({ pressed }) => [{ backgroundColor: colors.surface, borderWidth: surface.hairline, borderColor: colors.hairline, borderRadius: surface.radius, overflow: 'hidden' }, pressed ? { transform: [{ scale: 0.99 }] } : null]}
     >
-      <View style={{ backgroundColor: colors.text, padding: surface.space(5), gap: surface.space(4), minHeight: 188 }}>
+      <View style={{ backgroundColor: plateBg, padding: surface.space(5), gap: surface.space(4), minHeight: 188, overflow: 'hidden' }}>
+        <Texture kind={surface.texture} color={plateFg} />
         <Row style={{ justifyContent: 'space-between' }}>
-          <T variant="label" color={colors.background} style={{ opacity: 0.7 }}>{model.brand}  /  {model.model_year}  /  {model.category}</T>
+          <T variant="label" color={plateFg} style={{ opacity: 0.7 }}>{model.brand}  /  {model.model_year}  /  {model.category}</T>
           {bike.is_primary ? (
-            <View style={{ backgroundColor: colors.background, paddingHorizontal: 6, paddingVertical: 2, borderRadius: surface.radius }}>
-              <T variant="label" color={colors.text}>Principal</T>
+            <View style={{ backgroundColor: plateFg, paddingHorizontal: 6, paddingVertical: 2, borderRadius: surface.radius }}>
+              <T variant="label" color={plateBg}>Principal</T>
             </View>
           ) : null}
         </Row>
@@ -48,10 +53,10 @@ function BikeCard({ bike }: { bike: GarageBike }) {
         {/* Emplacement de la photo détourée ou de l'illustration du skin (assets), absente en V1. */}
         {assets.heroIllustration ? <Image source={assets.heroIllustration} style={{ height: 120, width: '100%' }} resizeMode="contain" accessibilityIgnoresInvertColors /> : null}
         <View style={{ flex: 1, justifyContent: 'flex-end', gap: 4 }}>
-          <T variant="display" color={colors.background}>{bike.nickname || model.name}</T>
-          {bike.nickname ? <T variant="body" color={colors.background} style={{ opacity: 0.75 }}>{model.brand} {model.name}</T> : null}
+          <T variant="display" color={plateFg}>{bike.nickname || model.name}</T>
+          {bike.nickname ? <T variant="body" color={plateFg} style={{ opacity: 0.75 }}>{model.brand} {model.name}</T> : null}
         </View>
-        <T variant="mono" color={colors.background} style={{ opacity: 0.6 }}>{bikeTagline(eb, ref)}</T>
+        <T variant="mono" color={plateFg} style={{ opacity: 0.6 }}>{bikeTagline(eb, ref)}</T>
       </View>
       <View style={{ flexDirection: 'row', borderBottomWidth: surface.hairline, borderBottomColor: colors.hairline }}>
         <Stat first grow={0.8} label="Taille" value={bike.frame_size ?? '-'} />

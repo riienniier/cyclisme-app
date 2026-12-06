@@ -14,8 +14,8 @@ export type IconCmp = ComponentType<{ size?: number; color?: string; weight?: 't
 export function T({ variant = 'body', style, color, ...rest }: TextProps & { variant?: Variant; color?: string }) {
   const { colors, typography: t } = useSkin();
   const v: Record<Variant, object> = {
-    display: { fontFamily: t.displayBold, fontSize: t.scale.xxl, letterSpacing: t.tracking.title, lineHeight: t.scale.xxl * 1.05 },
-    title: { fontFamily: t.displayBold, fontSize: t.scale.xl, letterSpacing: t.tracking.title / 2, lineHeight: t.scale.xl * 1.15 },
+    display: { fontFamily: t.displayBold, fontSize: t.scale.xxl, letterSpacing: t.tracking.title, lineHeight: t.scale.xxl * 1.05, textTransform: t.displayCase ?? 'none' },
+    title: { fontFamily: t.displayBold, fontSize: t.scale.xl, letterSpacing: t.tracking.title / 2, lineHeight: t.scale.xl * 1.15, textTransform: t.displayCase ?? 'none' },
     heading: { fontFamily: t.display, fontSize: t.scale.lg, letterSpacing: -0.2, lineHeight: t.scale.lg * 1.3 },
     body: { fontFamily: t.text, fontSize: t.scale.md, lineHeight: t.scale.md * 1.45 },
     muted: { fontFamily: t.text, fontSize: t.scale.sm, lineHeight: t.scale.sm * 1.5, color: colors.textMuted },
