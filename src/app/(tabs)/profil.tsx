@@ -26,8 +26,9 @@ function SkinSwatch({ code }: { code: string }) {
         backgroundColor: s.colors.background, borderWidth: selected ? 2 : active.surface.hairline,
         borderColor: selected ? active.colors.text : active.colors.hairline, borderRadius: s.surface.radius, overflow: 'hidden',
       }}>
-        <View style={{ backgroundColor: s.colors.text, height: 54, padding: 10, justifyContent: 'flex-end' }}>
-          <T variant="heading" color={s.colors.background}>{s.name}</T>
+        <View style={{ backgroundColor: s.colors.text, height: 64, padding: 10, justifyContent: 'flex-end', gap: 8 }}>
+          {s.surface.band ? <View style={{ height: 6, marginHorizontal: -10, backgroundColor: s.colors.accent }} /> : null}
+          <T variant="heading" color={s.colors.background} style={{ fontFamily: s.typography.displayBold }}>{s.name}</T>
         </View>
         <View style={{ padding: 10, gap: 8 }}>
           <Row gap={1}>
@@ -125,7 +126,7 @@ export default function ProfileScreen() {
       <Row wrap gap={3}>
         {Object.keys(SKINS).map((code) => <SkinSwatch key={code} code={code} />)}
       </Row>
-      <T variant="muted">Classic Brevet, skins artistes et studio de création arrivent ensuite.</T>
+      <T variant="muted">Chalk & Carbon et Night Ride s'inspirent de MAAP, Classic Brevet de Rapha. Skins artistes et studio de création arrivent ensuite.</T>
     </Screen>
   );
 }

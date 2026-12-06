@@ -1,8 +1,8 @@
 import type { Skin } from '../tokens';
 import { chalkCarbon } from './chalkCarbon';
 
-// « Night Ride / Peloton » : mode sombre intégral, accent néon haute visibilité.
-// Sert surtout à prouver que le changement de skin ne touche aucun écran.
+// « Night Ride / Peloton » : mode sombre intégral, accent néon haute visibilité,
+// dans l'esprit des collections nocturnes de MAAP.
 export const nightRide: Skin = {
   ...chalkCarbon,
   code: 'night_ride',

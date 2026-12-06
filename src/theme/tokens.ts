@@ -35,6 +35,7 @@ export interface SkinSurface {
   borderStrong: number; // épaisseur du cadre d'étiquette
   space: (n: number) => number;
   texture: 'none' | 'grain' | 'carbone';
+  band?: boolean;       // brassard : bande de couleur d'accent en travers de l'étiquette vélo
 }
 
 export interface SkinAssets {

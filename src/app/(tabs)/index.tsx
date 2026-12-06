@@ -38,11 +38,13 @@ function BikeCard({ bike }: { bike: GarageBike }) {
         <Row style={{ justifyContent: 'space-between' }}>
           <T variant="label" color={colors.background} style={{ opacity: 0.7 }}>{model.brand}  /  {model.model_year}  /  {model.category}</T>
           {bike.is_primary ? (
-            <View style={{ backgroundColor: colors.accent, paddingHorizontal: 6, paddingVertical: 2, borderRadius: surface.radius }}>
-              <T variant="label" color={colors.onAccent}>Principal</T>
+            <View style={{ backgroundColor: colors.background, paddingHorizontal: 6, paddingVertical: 2, borderRadius: surface.radius }}>
+              <T variant="label" color={colors.text}>Principal</T>
             </View>
           ) : null}
         </Row>
+        {/* Brassard (skins qui l'activent) : bande d'accent d'un bord à l'autre de l'étiquette. */}
+        {surface.band ? <View style={{ height: 10, marginHorizontal: -surface.space(5), backgroundColor: colors.accent }} /> : null}
         {/* Emplacement de la photo détourée ou de l'illustration du skin (assets), absente en V1. */}
         {assets.heroIllustration ? <Image source={assets.heroIllustration} style={{ height: 120, width: '100%' }} resizeMode="contain" accessibilityIgnoresInvertColors /> : null}
         <View style={{ flex: 1, justifyContent: 'flex-end', gap: 4 }}>
