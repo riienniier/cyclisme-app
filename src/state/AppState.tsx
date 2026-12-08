@@ -9,6 +9,7 @@ import { useAuth } from './Auth';
 import { DEFAULT_SKIN } from '../theme/skins';
 import { buildEngineBike, modelByKey, type Overrides } from '../lib/catalog';
 import type { EngineBike } from '../../engine/compat';
+import type { Points } from '../../engine/fit';
 
 export type Practice = 'route' | 'gravel' | 'vtt' | 'velotaf';
 export type Goal = 'confort' | 'endurance' | 'performance';
@@ -41,7 +42,23 @@ export interface GarageBike {
   component_overrides: Record<string, Overrides>;
 }
 
-interface State { profile: RiderProfile; bikes: GarageBike[] }
+// Photo d'étude posturale : l'image reste sur le téléphone, les points sont en pixels de l'image.
+export interface FitPhoto { uri: string | null; width: number; height: number; points: Points }
+
+// Miroir de la table bike_fit_session (supabase/migrations/0004_pilier_b_posture.sql).
+export interface FitSession {
+  id: string;
+  bike_id: string;
+  created_at: string;
+  status: 'brouillon' | 'termine';
+  crank_mm: number;
+  p6h: FitPhoto | null;
+  p3h: FitPhoto | null;
+  after_uri: string | null; // photo « après » réglage, pour la comparaison
+  saddle_tilt_deg: number | null;
+}
+
+interface State { profile: RiderProfile; bikes: GarageBike[]; fitSessions: FitSession[] }
 
 const EMPTY_PROFILE: RiderProfile = {
   display_name: '', height_cm: null, weight_kg: null, inseam_cm: null, flexibility: null,
@@ -59,6 +76,20 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 // (clé primaire de la table bike).
 const withUuids = (bikes: GarageBike[]) => bikes.map((b) => (UUID_RE.test(b.id) ? b : { ...b, id: randomUUID() }));
 
+function mergeLocalPhotos(remote: FitSession[], local: FitSession[]): FitSession[] {
+  const byId = new Map(local.map((f) => [f.id, f]));
+  return remote.map((r) => {
+    const l = byId.get(r.id);
+    if (!l) return r;
+    return {
+      ...r,
+      p6h: r.p6h && l.p6h ? { ...r.p6h, uri: l.p6h.uri } : r.p6h,
+      p3h: r.p3h && l.p3h ? { ...r.p3h, uri: l.p3h.uri } : r.p3h,
+      after_uri: l.after_uri,
+    };
+  });
+}
+
 export type SyncStatus = 'local' | 'syncing' | 'synced' | 'error';
 
 const STORAGE_KEY = 'cyclisme-app/state/v1';
@@ -70,6 +101,8 @@ interface Ctx extends State {
   updateBike: (id: string, patch: Partial<GarageBike>) => void;
   removeBike: (id: string) => void;
   setOverride: (id: string, key: string, value: unknown | undefined) => void;
+  saveFitSession: (s: FitSession) => void;
+  removeFitSession: (id: string) => void;
   engineBike: (id: string) => EngineBike | null;
   primaryBike: GarageBike | null;
   sync: { status: SyncStatus; error: string | null; at: Date | null };
@@ -78,7 +111,7 @@ interface Ctx extends State {
 const AppStateContext = createContext<Ctx | null>(null);
 
 export function AppStateProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<State>(() => ({ profile: EMPTY_PROFILE, bikes: [demoBike()] }));
+  const [state, setState] = useState<State>(() => ({ profile: EMPTY_PROFILE, bikes: [demoBike()], fitSessions: [] }));
   const [ready, setReady] = useState(false);
   const { userId } = useAuth();
   const [sync, setSync] = useState<Ctx['sync']>({ status: 'local', error: null, at: null });
@@ -89,7 +122,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       .then((raw) => {
         if (raw) {
           const saved = JSON.parse(raw) as State;
-          setState({ profile: { ...EMPTY_PROFILE, ...saved.profile }, bikes: withUuids(saved.bikes ?? []) });
+          setState({ profile: { ...EMPTY_PROFILE, ...saved.profile }, bikes: withUuids(saved.bikes ?? []), fitSessions: saved.fitSessions ?? [] });
         }
       })
       .catch(() => {})
@@ -113,7 +146,8 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       try {
         const remote = await pull(supabase!, userId);
         if (cancelled) return;
-        if (remote) setState(remote);
+        // Les photos ne sont pas sur le compte : on garde celles du téléphone pour les séances connues.
+        if (remote) setState((s) => ({ ...remote, fitSessions: mergeLocalPhotos(remote.fitSessions, s.fitSessions) }));
         else await push(supabase!, userId, stateRef.current);
         syncedUser.current = userId;
         setSync({ status: 'synced', error: null, at: new Date() });
@@ -161,7 +195,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     setState((s) => {
       const bikes = s.bikes.filter((b) => b.id !== id);
       if (bikes.length && !bikes.some((b) => b.is_primary)) bikes[0] = { ...bikes[0], is_primary: true };
-      return { ...s, bikes };
+      return { ...s, bikes, fitSessions: s.fitSessions.filter((f) => f.bike_id !== id) };
     }), []);
 
   const setOverride = useCallback((id: string, key: string, value: unknown | undefined) =>
@@ -175,6 +209,15 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       }),
     })), []);
 
+  const saveFitSession = useCallback((f: FitSession) =>
+    setState((s) => ({
+      ...s,
+      fitSessions: s.fitSessions.some((x) => x.id === f.id) ? s.fitSessions.map((x) => (x.id === f.id ? f : x)) : [f, ...s.fitSessions],
+    })), []);
+
+  const removeFitSession = useCallback((id: string) =>
+    setState((s) => ({ ...s, fitSessions: s.fitSessions.filter((f) => f.id !== id) })), []);
+
   const value = useMemo<Ctx>(() => {
     const engineBike = (id: string) => {
       const b = state.bikes.find((x) => x.id === id);
@@ -182,8 +225,8 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       return b && m ? buildEngineBike(m, b.overrides, b.component_overrides) : null;
     };
     const primaryBike = state.bikes.find((b) => b.is_primary) ?? state.bikes[0] ?? null;
-    return { ...state, ready, updateProfile, addBike, updateBike, removeBike, setOverride, engineBike, primaryBike, sync };
-  }, [state, ready, updateProfile, addBike, updateBike, removeBike, setOverride, sync]);
+    return { ...state, ready, updateProfile, addBike, updateBike, removeBike, setOverride, saveFitSession, removeFitSession, engineBike, primaryBike, sync };
+  }, [state, ready, updateProfile, addBike, updateBike, removeBike, setOverride, saveFitSession, removeFitSession, sync]);
 
   return <AppStateContext.Provider value={value}>{children}</AppStateContext.Provider>;
 }

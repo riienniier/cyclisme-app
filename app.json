@@ -25,7 +25,15 @@
     },
     "plugins": [
       "expo-router",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Cyclisme 360 utilise tes photos de profil sur le vélo pour l'étude posturale. Elles restent sur ton téléphone.",
+          "cameraPermission": "Cyclisme 360 utilise l'appareil photo pour prendre ta photo de profil sur le vélo (étude posturale).",
+          "microphonePermission": false
+        }
+      ]
     ],
     "scheme": "cyclisme",
     "experiments": {

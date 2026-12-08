@@ -15,3 +15,15 @@ export { PencilSimpleIcon as PencilSimple } from 'phosphor-react-native/src/icon
 export { EnvelopeSimpleIcon as EnvelopeSimple } from 'phosphor-react-native/src/icons/EnvelopeSimple';
 export { CloudCheckIcon as CloudCheck } from 'phosphor-react-native/src/icons/CloudCheck';
 export { FunnelSimpleIcon as FunnelSimple } from 'phosphor-react-native/src/icons/FunnelSimple';
+export { PersonSimpleBikeIcon as PersonSimpleBike } from 'phosphor-react-native/src/icons/PersonSimpleBike';
+export { RulerIcon as Ruler } from 'phosphor-react-native/src/icons/Ruler';
+export { WrenchIcon as Wrench } from 'phosphor-react-native/src/icons/Wrench';
+export { CameraIcon as Camera } from 'phosphor-react-native/src/icons/Camera';
+export { ImagesIcon as Images } from 'phosphor-react-native/src/icons/Images';
+export { GaugeIcon as Gauge } from 'phosphor-react-native/src/icons/Gauge';
+export { CrosshairIcon as Crosshair } from 'phosphor-react-native/src/icons/Crosshair';
+export { TrashIcon as Trash } from 'phosphor-react-native/src/icons/Trash';
+export { ArrowCounterClockwiseIcon as ArrowCounterClockwise } from 'phosphor-react-native/src/icons/ArrowCounterClockwise';
+export { ToolboxIcon as Toolbox } from 'phosphor-react-native/src/icons/Toolbox';
+export { AngleIcon as Angle } from 'phosphor-react-native/src/icons/Angle';
+export { ArrowsLeftRightIcon as ArrowsLeftRight } from 'phosphor-react-native/src/icons/ArrowsLeftRight';

@@ -1,6 +1,6 @@
 import { Tabs } from 'expo-router/js-tabs';
 import type { ColorValue } from 'react-native';
-import { ArrowsDownUp, Garage, UserCircle } from '../../components/icons';
+import { ArrowsDownUp, Garage, PersonSimpleBike, UserCircle } from '../../components/icons';
 import type { IconCmp } from '../../components/ui';
 import { useSkin } from '../../theme/ThemeProvider';
 
@@ -24,6 +24,7 @@ export default function TabsLayout() {
     >
       <Tabs.Screen name="index" options={{ title: 'Garage', tabBarIcon: icon(Garage) }} />
       <Tabs.Screen name="upgrades" options={{ title: 'Upgrades', tabBarIcon: icon(ArrowsDownUp) }} />
+      <Tabs.Screen name="posture" options={{ title: 'Posture', tabBarIcon: icon(PersonSimpleBike) }} />
       <Tabs.Screen name="profil" options={{ title: 'Profil', tabBarIcon: icon(UserCircle) }} />
     </Tabs>
   );

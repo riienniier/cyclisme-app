@@ -34,6 +34,11 @@ function RootStack() {
         <Stack.Screen name="velo/[id]" options={{ title: 'FICHE VÉLO' }} />
         <Stack.Screen name="velo/ajouter" options={{ title: 'AJOUTER UN VÉLO', presentation: 'modal' }} />
         <Stack.Screen name="piece/[id]" options={{ title: 'COMPATIBILITÉ' }} />
+        <Stack.Screen name="posture/[id]" options={{ title: 'ÉTUDE POSTURALE' }} />
+        <Stack.Screen name="posture/placer" options={{ title: 'PLACER LES POINTS' }} />
+        <Stack.Screen name="outils/inclinometre" options={{ title: 'INCLINOMÈTRE' }} />
+        <Stack.Screen name="outils/niveau" options={{ title: 'NIVEAU' }} />
+        <Stack.Screen name="reglage/[code]" options={{ title: 'FICHE DE RÉGLAGE' }} />
         <Stack.Screen name="connexion" options={{ title: 'CONNEXION', presentation: 'modal' }} />
       </Stack>
     </>
