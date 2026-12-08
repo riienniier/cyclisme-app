@@ -20,7 +20,7 @@ npm run typecheck
 - Connexion par e-mail avec un **lien magique** (pas de mot de passe). Le lien renvoie dans l'app (`cyclisme://connexion`, `exp://…/--/connexion` dans Expo Go, `/connexion` sur le web), qui récupère la session (`src/state/Auth.tsx`). À régler une fois dans Supabase : *Authentication › URL Configuration › Redirect URLs*, ajouter `exp://**`, `cyclisme://**` et `http://localhost:8081/**`.
 - Les modèles d'e-mail ne sont modifiables qu'avec un SMTP personnalisé ; quand il y en aura un, on pourra ajouter `{{ .Token }}` pour proposer aussi un code à 6 chiffres (l'écran le gère déjà).
 - L'e-mail par défaut de Supabase n'envoie qu'aux membres de l'organisation et quelques messages par heure : suffisant pour tester, il faudra un SMTP (Brevo, Resend…) avant d'ouvrir l'app.
-- Migration du pilier B à appliquer : `0004_pilier_b_posture` (table `bike_fit_session` + RLS). Tant qu'elle ne l'est pas, la synchro ignore les études et garde le reste.
+- Migration du pilier B appliquée le 2026-12-08 : `0004_pilier_b_posture` (table `bike_fit_session` + RLS). Si une base ne l'a pas, la synchro ignore les études et garde le reste.
 - Synchro (`src/lib/sync.ts`) : à la connexion, si le compte a déjà des données elles remplacent celles du téléphone, sinon le téléphone les envoie ; ensuite chaque modification est poussée (dernier écrit gagne). Sans compte, l'app fonctionne toujours en local.
 
 ## Organisation
