@@ -1,0 +1,186 @@
+{
+  "version": "0.1",
+  "note": "Couples usuels : la valeur gravée sur la pièce (ou la notice du fabricant) est toujours prioritaire. Avec du carbone, ne dépasse jamais la valeur indiquée.",
+  "fiches": [
+    {
+      "code": "hauteur_selle",
+      "titre": "Hauteur de selle",
+      "duree_min": 10,
+      "outils": [
+        { "nom": "Clé Allen 4 ou 5 mm", "detail": "selon le collier de selle" },
+        { "nom": "Clé dynamométrique 2-20 Nm", "detail": "embout 4/5 mm" },
+        { "nom": "Mètre ruban", "detail": "mesure axe du pédalier → dessus de selle" },
+        { "nom": "Ruban adhésif ou marqueur", "detail": "repère de la position actuelle sur la tige" },
+        { "nom": "Pâte de montage carbone", "detail": "uniquement si tige ou cadre carbone" }
+      ],
+      "couples": [
+        { "piece": "Collier de tige de selle", "nm_min": 5, "nm_max": 6, "note": "cadre et tige aluminium (Nicasio 2 : tige Ø 27,2 mm)" }
+      ],
+      "etapes": [
+        "Mesure la hauteur actuelle (centre de l’axe du pédalier → dessus de selle, dans l’axe du tube) et pose un repère sur la tige.",
+        "Desserre le collier de selle d’un ou deux tours, sans retirer la vis.",
+        "Monte ou descends la tige de la valeur conseillée, 5 mm maximum à la fois.",
+        "Aligne le bec de selle avec le tube horizontal (regarde depuis l’arrière, de haut).",
+        "Serre au couple indiqué avec la clé dynamométrique.",
+        "Reprends une photo à 6 h pour vérifier l’angle du genou."
+      ],
+      "securite": [
+        "Ne dépasse jamais le repère d’insertion minimum gravé sur la tige.",
+        "Si la tige glisse au bon couple, nettoie et ajoute de la pâte de montage plutôt que de serrer plus fort."
+      ],
+      "verification": "Genou entre 145° et 155° manivelle à 6 h, bassin stable sans balancement."
+    },
+    {
+      "code": "recul_selle",
+      "titre": "Recul de selle",
+      "duree_min": 10,
+      "outils": [
+        { "nom": "Clé Allen 5 ou 6 mm", "detail": "vis du chariot de selle" },
+        { "nom": "Clé dynamométrique 2-20 Nm", "detail": "" },
+        { "nom": "Fil à plomb", "detail": "ou l’app : photo manivelle à 3 h" },
+        { "nom": "Réglet", "detail": "pour mesurer le déplacement sur les rails" }
+      ],
+      "couples": [
+        { "piece": "Chariot de selle à 2 vis", "nm_min": 5, "nm_max": 7, "note": "serrage alterné, vis par vis" },
+        { "piece": "Chariot de selle à 1 vis", "nm_min": 8, "nm_max": 15, "note": "valeur très variable : lis le marquage de la tige" }
+      ],
+      "etapes": [
+        "Repère la position actuelle de la selle sur les rails (marquage gradué ou ruban adhésif).",
+        "Desserre le chariot juste assez pour faire glisser la selle.",
+        "Avance ou recule de la valeur conseillée, sans sortir de la zone graduée des rails.",
+        "Contrôle l’inclinaison avec l’inclinomètre avant de serrer : elle bouge souvent en même temps.",
+        "Serre au couple indiqué.",
+        "Corrige la hauteur si l’app le propose : reculer de 10 mm éloigne la selle d’environ 3 mm."
+      ],
+      "securite": [
+        "Les rails ne doivent jamais être serrés en dehors de leur zone graduée.",
+        "Rails carbone : couple maximum du fabricant, souvent plus bas."
+      ],
+      "verification": "Manivelle à 3 h, genou à l’aplomb de l’axe de pédale à ±10 mm."
+    },
+    {
+      "code": "inclinaison_selle",
+      "titre": "Inclinaison de selle",
+      "duree_min": 5,
+      "outils": [
+        { "nom": "Clé Allen 5 ou 6 mm", "detail": "vis du chariot de selle" },
+        { "nom": "Clé dynamométrique 2-20 Nm", "detail": "" },
+        { "nom": "L’inclinomètre de l’app", "detail": "téléphone posé à plat sur la selle, haut du téléphone vers le bec" }
+      ],
+      "couples": [
+        { "piece": "Chariot de selle à 2 vis", "nm_min": 5, "nm_max": 7, "note": "" },
+        { "piece": "Chariot de selle à 1 vis", "nm_min": 8, "nm_max": 15, "note": "voir marquage" }
+      ],
+      "etapes": [
+        "Pose le vélo sur un sol plat (ou un home-trainer de niveau) et fais le zéro de l’inclinomètre sur le tube horizontal ou le sol.",
+        "Pose le téléphone à plat sur la selle, dans l’axe du vélo, haut vers le bec.",
+        "Desserre légèrement le chariot et bascule la selle jusqu’à ce que l’écran passe dans la couleur d’accent.",
+        "Serre au couple, puis vérifie : la mesure ne doit pas avoir bougé."
+      ],
+      "securite": [
+        "Un bec trop bas fait glisser vers l’avant et charge les mains : reste dans la plage indiquée."
+      ],
+      "verification": "Route : -1,5° à 0°. Gravel : -2° à 0°. VTT : jusqu’à -3°."
+    },
+    {
+      "code": "hauteur_cintre",
+      "titre": "Hauteur du cintre (entretoises)",
+      "duree_min": 20,
+      "outils": [
+        { "nom": "Clé Allen 4 et 5 mm", "detail": "potence et capuchon" },
+        { "nom": "Clé dynamométrique 2-20 Nm", "detail": "" },
+        { "nom": "Entretoises 1-1/8\" (28,6 mm)", "detail": "5 et 10 mm" }
+      ],
+      "couples": [
+        { "piece": "Vis de potence sur le pivot", "nm_min": 4, "nm_max": 6, "note": "serrage alterné" },
+        { "piece": "Capuchon de direction (précharge)", "nm_min": 1, "nm_max": 2, "note": "juste supprimer le jeu, avant de serrer la potence" }
+      ],
+      "etapes": [
+        "Desserre les vis de potence sur le pivot, puis retire le capuchon.",
+        "Déplace des entretoises du dessus vers le dessous de la potence (ou l’inverse) selon la valeur conseillée.",
+        "Remets le capuchon et précharge le jeu de direction : la roue tourne librement, sans jeu en freinant devant.",
+        "Aligne la potence avec la roue avant, puis serre les vis de potence au couple, en alternant.",
+        "Vérifie que les gaines et durites ne sont pas trop tendues en braquant à fond."
+      ],
+      "securite": [
+        "Le pivot doit dépasser de 3 à 5 mm sous le haut de la potence ou être couvert par une entretoise de 5 mm au-dessus : jamais au-delà de la hauteur maxi du fabricant.",
+        "Pivot carbone : ne jamais retirer toutes les entretoises sans l’avis d’un atelier."
+      ],
+      "verification": "Dos dans la plage visée sur une nouvelle photo à 6 h, sans douleur aux mains ni aux cervicales."
+    },
+    {
+      "code": "potence",
+      "titre": "Longueur de potence",
+      "duree_min": 30,
+      "outils": [
+        { "nom": "Clé Allen 4 et 5 mm", "detail": "" },
+        { "nom": "Clé dynamométrique 2-20 Nm", "detail": "" },
+        { "nom": "Nouvelle potence 31,8 mm / 1-1/8\"", "detail": "Nicasio 2 : cintre 31,8 mm, pivot 28,6 mm" }
+      ],
+      "couples": [
+        { "piece": "Capot de cintre (4 vis)", "nm_min": 4, "nm_max": 6, "note": "serrage en croix, écarts égaux en haut et en bas" },
+        { "piece": "Vis de potence sur le pivot", "nm_min": 4, "nm_max": 6, "note": "" },
+        { "piece": "Capuchon de direction (précharge)", "nm_min": 1, "nm_max": 2, "note": "" }
+      ],
+      "etapes": [
+        "Note la longueur et l’angle de la potence actuelle (gravés sur le côté).",
+        "Retire le capot de cintre en soutenant le cintre, puis la potence.",
+        "Monte la nouvelle potence, précharge le jeu de direction, aligne avec la roue.",
+        "Remets le cintre centré (repères gravés) et serre le capot en croix.",
+        "Serre la potence sur le pivot au couple."
+      ],
+      "securite": [
+        "Vérifie que le diamètre de serrage du cintre (31,8 mm) et du pivot (1-1/8\") correspondent.",
+        "Change de 10 mm à la fois : au-delà de 20 mm, le comportement du vélo change nettement."
+      ],
+      "verification": "Épaule entre 80° et 95°, coudes légèrement fléchis."
+    },
+    {
+      "code": "cocottes",
+      "titre": "Cintre et cocottes",
+      "duree_min": 20,
+      "outils": [
+        { "nom": "Clé Allen 5 mm", "detail": "collier de cocotte, sous le repli du caoutchouc" },
+        { "nom": "Clé dynamométrique 2-20 Nm", "detail": "" },
+        { "nom": "Le niveau de l’app", "detail": "téléphone posé sur le dessus des cocottes" }
+      ],
+      "couples": [
+        { "piece": "Collier de cocotte Shimano GRX", "nm_min": 6, "nm_max": 8, "note": "" },
+        { "piece": "Capot de cintre", "nm_min": 4, "nm_max": 6, "note": "pour tourner le cintre" }
+      ],
+      "etapes": [
+        "Mesure l’angle de la cocotte gauche, téléphone posé à plat dessus, haut vers l’avant.",
+        "Mesure la droite de la même façon : l’app calcule l’écart.",
+        "Desserre le collier de la cocotte la plus haute ou la plus basse et aligne-la sur l’autre.",
+        "Serre au couple, puis mesure de nouveau les deux côtés."
+      ],
+      "securite": [
+        "Repousse le caoutchouc sans le déchirer ; vérifie les freins avant de rouler."
+      ],
+      "verification": "Écart gauche/droite inférieur à 0,5°."
+    },
+    {
+      "code": "cales",
+      "titre": "Position des cales",
+      "duree_min": 15,
+      "outils": [
+        { "nom": "Clé Allen 4 mm", "detail": "" },
+        { "nom": "Clé dynamométrique 2-20 Nm", "detail": "" },
+        { "nom": "Marqueur", "detail": "repère de la tête du 1er métatarse sur la chaussure" }
+      ],
+      "couples": [
+        { "piece": "Cales SPD ou SPD-SL", "nm_min": 5, "nm_max": 6, "note": "graisse légèrement les vis" }
+      ],
+      "etapes": [
+        "Chaussure au pied, repère au toucher la tête du 1er métatarse (bosse à la base du gros orteil) et marque-la sur le côté.",
+        "Place la cale pour que l’axe de pédale passe sous ce repère.",
+        "Oriente la cale pour que le talon suive l’axe naturel du pied (ni rentré ni sorti).",
+        "Serre au couple, fais le même réglage de l’autre côté, puis roule 15 min et ajuste."
+      ],
+      "securite": [
+        "Cales usées : remplace-les, le déclenchement devient imprévisible."
+      ],
+      "verification": "Aucune douleur à l’intérieur ou à l’extérieur du genou, pied stable."
+    }
+  ]
+}

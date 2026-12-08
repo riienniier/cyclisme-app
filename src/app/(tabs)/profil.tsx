@@ -94,7 +94,7 @@ export default function ProfileScreen() {
       <ScreenHeader
         kicker="Profil cycliste"
         title={p.display_name || 'Ton profil'}
-        sub="Sert aux conseils d'achat et, plus tard, à l'étude posturale."
+        sub="Sert aux conseils d'achat et à l'étude posturale (entrejambe, souplesse, objectif)."
       />
 
       <AccountCard />

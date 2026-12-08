@@ -6,9 +6,14 @@
 // Pas de fusion fine entre plusieurs appareils modifiés hors ligne en même temps.
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { BIKE_MODELS } from './catalog';
-import type { GarageBike, RiderProfile } from '../state/AppState';
+import type { FitPhoto, FitSession, GarageBike, RiderProfile } from '../state/AppState';
+import type { Points } from '../../engine/fit';
+import { analyze, FIT_ENGINE_VERSION } from '../../engine/fit';
 
-export interface SyncState { profile: RiderProfile; bikes: GarageBike[] }
+export interface SyncState { profile: RiderProfile; bikes: GarageBike[]; fitSessions: FitSession[] }
+
+// Table absente (migration 0004 pas encore appliquée) : on ne bloque pas la synchro du garage.
+const missingTable = (e: { code?: string } | null) => !!e && (e.code === '42P01' || e.code === 'PGRST205');
 
 let modelIds: Map<string, string> | null = null; // model_key -> bike_model.id
 
@@ -37,6 +42,8 @@ export async function pull(sb: SupabaseClient, userId: string): Promise<SyncStat
   if (e1) throw e1;
   if (e2) throw e2;
   if (!prof && !bikes?.length) return null;
+  const { data: fits, error: e3 } = await sb.from('bike_fit_session').select('*').eq('user_id', userId).order('created_at', { ascending: false });
+  if (e3 && !missingTable(e3)) throw e3;
   const profile: RiderProfile = {
     display_name: prof?.display_name ?? '',
     height_cm: num(prof?.height_cm), weight_kg: num(prof?.weight_kg), inseam_cm: num(prof?.inseam_cm),
@@ -54,7 +61,17 @@ export async function pull(sb: SupabaseClient, userId: string): Promise<SyncStat
       is_primary: !!b.is_primary, overrides, component_overrides: {},
     });
   }
-  return { profile, bikes: garage };
+  const onGarage = new Set(garage.map((b) => b.id));
+  type StoredPhoto = { w: number; h: number; points: Points } | undefined;
+  const photo = (x: StoredPhoto): FitPhoto | null => (x ? { uri: null, width: x.w, height: x.h, points: x.points ?? {} } : null);
+  const fitSessions: FitSession[] = (fits ?? []).filter((f) => onGarage.has(f.bike_id)).map((f) => {
+    const pj = (f.points_json ?? {}) as { p6h?: StoredPhoto; p3h?: StoredPhoto };
+    return {
+      id: f.id, bike_id: f.bike_id, created_at: f.created_at, status: f.statut, crank_mm: Number(f.crank_mm),
+      p6h: photo(pj.p6h), p3h: photo(pj.p3h), after_uri: null, saddle_tilt_deg: num(f.inclinaison_selle_deg),
+    };
+  });
+  return { profile, bikes: garage, fitSessions };
 }
 
 export async function push(sb: SupabaseClient, userId: string, s: SyncState) {
@@ -92,4 +109,26 @@ export async function push(sb: SupabaseClient, userId: string, s: SyncState) {
       if (e5) throw e5;
     }
   }
+
+  // Études posturales : on envoie les points et les résultats, pas les photos.
+  const fits = s.fitSessions.filter((f) => keep.includes(f.bike_id));
+  const rows = fits.map((f) => {
+    const a = analyze({ photos: { p6h: f.p6h ?? undefined, p3h: f.p3h ?? undefined }, crankMm: f.crank_mm, rider: s.profile });
+    const pj = (x: FitSession['p6h']) => (x ? { w: x.width, h: x.height, points: x.points } : undefined);
+    return {
+      id: f.id, user_id: userId, bike_id: f.bike_id, statut: f.status, crank_mm: f.crank_mm, created_at: f.created_at,
+      points_json: { p6h: pj(f.p6h), p3h: pj(f.p3h) }, angles_detectes_json: { angles: a.angles, kops: a.kops },
+      recommandations_mm_json: a.recommendations, inclinaison_selle_deg: f.saddle_tilt_deg,
+      engine_version: FIT_ENGINE_VERSION, updated_at: new Date().toISOString(),
+    };
+  });
+  if (rows.length) {
+    const { error } = await sb.from('bike_fit_session').upsert(rows);
+    if (error && !missingTable(error)) throw error;
+    if (missingTable(error)) return;
+  }
+  let delFit = sb.from('bike_fit_session').delete().eq('user_id', userId);
+  if (rows.length) delFit = delFit.not('id', 'in', `(${rows.map((r) => r.id).join(',')})`);
+  const { error: e6 } = await delFit;
+  if (e6 && !missingTable(e6)) throw e6;
 }
